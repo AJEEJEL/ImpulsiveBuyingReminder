@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<input id="item" size="50" placeholder="Type a product name">
+<pre id="output"></pre>
+<script src="model_data.js"></script>
+<script src="model.js"></script>
+<script>
+  const item = document.getElementById("item");
+  item.oninput = () => {
+    document.getElementById("output").textContent = JSON.stringify(classifyItem(item.value), null, 2);
+  };
+</script>
+</html>

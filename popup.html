@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 260px; padding: 12px; font-family: sans-serif; }
+    label { display: block; margin-top: 12px; }
+    input, button { width: 100%; }
+    button { margin-top: 16px; padding: 8px; }
+    #needs label { margin-top: 6px; }
+    #needs input { width: auto; }   
+  </style>
+</head>
+<body>
+  <h3>Impulse Buying Reminder</h3>
+  <label>Monthly income (Rp) <input type="number" id="income" min="0"></label>
+  <label>Fixed expenses (Rp) <input type="number" id="fixed" min="0"></label>
+  <label>Savings goal (Rp) <input type="number" id="savings" min="0"></label>
+
+  <h4>Things I need for work, study, or daily life</h4>
+  <div id="needs"></div>
+
+  <button id="save">Save</button>
+  <p id="result"></p>
+  
+  <h4>Checkout password</h4>
+  <label>Current password (only to change it) <input type="password" id="oldPassword"></label>
+  <label>New password <input type="password" id="newPassword"></label>
+  <button id="savePassword">Save password</button>
+  <p id="passwordResult"></p>
+
+  <script src="lock.js"></script>
+  <script src="model_data.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
