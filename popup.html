@@ -2,32 +2,187 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <title>Impulse Buying Reminder</title>
   <style>
-    body { width: 260px; padding: 12px; font-family: sans-serif; }
-    label { display: block; margin-top: 12px; }
-    input, button { width: 100%; }
-    button { margin-top: 16px; padding: 8px; }
-    #needs label { margin-top: 6px; }
-    #needs input { width: auto; }   
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 340px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #ffffff;
+      color: #18181b;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #09090b;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #71717a;
+      margin-top: 2px;
+      margin-bottom: 16px;
+    }
+
+    .section {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid #e4e4e7;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #71717a;
+      margin-bottom: 10px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #3f3f46;
+      margin-bottom: 4px;
+    }
+
+    input[type="number"],
+    input[type="password"] {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid #d4d4d8;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #18181b;
+      background: #ffffff;
+      outline: none;
+    }
+
+    input[type="number"]:focus,
+    input[type="password"]:focus {
+      border-color: #18181b;
+    }
+
+    #needs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+    }
+
+    #needs label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #27272a;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    #needs input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #18181b;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    #save {
+      background: #18181b;
+      color: #ffffff;
+      border: 1px solid #18181b;
+    }
+
+    #save:hover {
+      background: #27272a;
+    }
+
+    #savePassword {
+      background: #ffffff;
+      color: #18181b;
+      border: 1px solid #d4d4d8;
+    }
+
+    #savePassword:hover {
+      background: #f4f4f5;
+    }
+
+    #result,
+    #passwordResult {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #52525b;
+      min-height: 16px;
+    }
   </style>
 </head>
 <body>
   <h3>Impulse Buying Reminder</h3>
-  <label>Monthly income (Rp) <input type="number" id="income" min="0"></label>
-  <label>Fixed expenses (Rp) <input type="number" id="fixed" min="0"></label>
-  <label>Savings goal (Rp) <input type="number" id="savings" min="0"></label>
+  <p class="subtitle">Spending limit and checkout lock settings.</p>
 
-  <h4>Things I need for work, study, or daily life</h4>
-  <div id="needs"></div>
+  <div class="section-title">Monthly Budget</div>
+  <div class="field">
+    <label class="field-label" for="income">Monthly income (Rp)</label>
+    <input type="number" id="income" min="0" placeholder="5000000">
+  </div>
+  <div class="field">
+    <label class="field-label" for="fixed">Fixed expenses (Rp)</label>
+    <input type="number" id="fixed" min="0" placeholder="2000000">
+  </div>
+  <div class="field">
+    <label class="field-label" for="savings">Savings goal (Rp)</label>
+    <input type="number" id="savings" min="0" placeholder="1000000">
+  </div>
 
-  <button id="save">Save</button>
-  <p id="result"></p>
-  
-  <h4>Checkout password</h4>
-  <label>Current password (only to change it) <input type="password" id="oldPassword"></label>
-  <label>New password <input type="password" id="newPassword"></label>
-  <button id="savePassword">Save password</button>
-  <p id="passwordResult"></p>
+  <div class="section">
+    <div class="section-title">Needed Categories</div>
+    <div id="needs"></div>
+    <button id="save">Save settings</button>
+    <p id="result"></p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Checkout Password</div>
+    <div class="field">
+      <label class="field-label" for="oldPassword">Current password (if changing)</label>
+      <input type="password" id="oldPassword">
+    </div>
+    <div class="field">
+      <label class="field-label" for="newPassword">New password</label>
+      <input type="password" id="newPassword">
+    </div>
+    <button id="savePassword">Save password</button>
+    <p id="passwordResult"></p>
+  </div>
 
   <script src="lock.js"></script>
   <script src="model_data.js"></script>
